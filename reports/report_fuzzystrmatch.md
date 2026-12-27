@@ -19,6 +19,49 @@
 ## Documantation
 Документации нет, так как меняется только тестовое покрытие
 
+## Замеры изменения покрытия
+Провел замеры покрытия до применения патча и после.  
+До применения патча:
+```Summary coverage rate:
+  source files: 3
+  lines.......: 37.6% (409 of 1088 lines)
+  functions...: 89.6% (43 of 48 functions)
+Message summary:
+  no messages were reported
+                         |Lines       |Functions  
+Filename                 |Rate     Num|Rate    Num
+==================================================
+[/home/matvey/postgres_t/postgres/contrib/fuzzystrmatch/]
+daitch_mokotoff.c        |95.7%    162| 100%    12
+dmetaphone.c             |17.8%    645|73.3%    15
+fuzzystrmatch.c          |49.5%    281|95.2%    21
+==================================================
+                   Total:|37.6%   1088|89.6%    48
+Message summary:
+  no messages were reported
+```
+После применения патча
+
+```Summary coverage rate:
+  source files: 3
+  lines.......: 96.5% (1050 of 1088 lines)
+  functions...: 100.0% (48 of 48 functions)
+Message summary:
+  no messages were reported
+                         |Lines       |Functions  
+Filename                 |Rate     Num|Rate    Num
+==================================================
+[/home/matvey/postgres_t/postgres/contrib/fuzzystrmatch/]
+daitch_mokotoff.c        |98.8%    162| 100%    12
+dmetaphone.c             |94.9%    645| 100%    15
+fuzzystrmatch.c          |98.9%    281| 100%    21
+==================================================
+                   Total:|96.5%   1088| 100%    48
+Message summary:
+  no messages were reported
+```
+Измения соответствуют тем, что приводит автор патча
+
 ## Ответы других ревьюеров
 Есть ответ от ревьюера `Joao Rito`, где патч установился без проблем, проценты покрытия совпадают с теми, что приводит автор патча. Также ревьюер указал, какие строки остались непокрыты тестами
 - `fuzzystrmatch.c, 3 lines: the two elog(ERROR) calls at 372 and 377
